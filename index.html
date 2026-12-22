@@ -1,0 +1,481 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="HomeDroid-NAS. Proyecto personal de gestión de almacenamiento multinube.">
+<title>HomeDroid / NAS</title>
+
+<style>
+:root {
+    --bg: #141917;
+    --panel: #1b231e;
+    --green: #b5e48c;
+    --white: #eeeade;
+    --muted: #a2aaa3;
+    --line: #39433b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
+}
+
+::selection {
+    background: var(--green);
+    color: var(--bg);
+}
+
+header {
+    border-bottom: 1px solid var(--line);
+}
+
+nav {
+    max-width: 1200px;
+    margin: auto;
+    padding: 22px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 19px;
+    letter-spacing: 2px;
+    color: var(--green);
+}
+
+.navlinks {
+    display: flex;
+    gap: 22px;
+    font-size: 12px;
+    font-family: monospace;
+}
+
+a {
+    color: var(--green);
+    text-decoration: none;
+}
+
+a:hover { text-decoration: underline; }
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 30px;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+    padding: 85px 0 65px;
+}
+
+.eyebrow {
+    color: var(--green);
+    font: 12px monospace;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(48px, 6vw, 88px);
+    line-height: 1.04;
+    letter-spacing: -4px;
+    margin: 25px 0;
+}
+
+h1 span { color: var(--green); }
+
+h2 {
+    font-size: clamp(26px, 4vw, 40px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+p { color: var(--muted); }
+
+.hero p {
+    max-width: 450px;
+    font-size: 18px;
+}
+
+.diagram {
+    padding: 15px;
+    border: 1px solid var(--line);
+    background-color: #172019;
+    background-image:
+        linear-gradient(#26332b 1px, transparent 1px),
+        linear-gradient(90deg, #26332b 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+.diagram svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.diagram-caption {
+    font: 10px monospace;
+    color: var(--muted);
+    padding: 12px 0 0;
+    letter-spacing: 1px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.stat {
+    padding: 28px;
+    border-right: 1px solid var(--line);
+}
+
+.stat:last-child { border-right: 0; }
+
+.stat strong {
+    display: block;
+    color: var(--green);
+    font: bold clamp(24px, 4vw, 44px) monospace;
+}
+
+.stat small {
+    color: var(--muted);
+    font: 11px monospace;
+    letter-spacing: 1px;
+}
+
+.section {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+    padding: 65px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.providers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 25px;
+    margin-top: 25px;
+}
+
+.provider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    background: var(--green);
+    flex-shrink: 0;
+}
+
+.notice {
+    border-left: 3px solid var(--green);
+    padding: 8px 22px;
+    background: var(--panel);
+    margin: 25px 0;
+}
+
+.button {
+    display: inline-block;
+    border: 1px solid var(--green);
+    padding: 12px 22px;
+    margin-top: 15px;
+    font: 13px monospace;
+    transition: background .2s, color .2s;
+}
+
+.button:hover {
+    background: var(--green);
+    color: var(--bg);
+    text-decoration: none;
+}
+
+footer {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    font: 11px monospace;
+    color: var(--muted);
+}
+
+@media (max-width: 750px) {
+    .hero, .section {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .hero { padding: 45px 0; }
+    .section { padding: 35px 0; }
+    .stat { padding: 15px 8px; }
+    .stat small { font-size: 9px; }
+    main { padding: 0 20px; }
+    h1 { letter-spacing: -2px; }
+    nav { padding: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <div class="logo">▣ HOMEDROID / NAS</div>
+        <div class="navlinks">
+            <a href="#proyecto">PROYECTO</a>
+            <a href="#google">GOOGLE API</a>
+            <a href="privacy.html">PRIVACIDAD</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div>
+            <div class="eyebrow">
+                01 / Personal cloud infrastructure
+            </div>
+
+            <h1>Your clouds.<br><span>One home.</span></h1>
+
+            <p>
+                Almacenamiento distribuido.
+                Gestión centralizada.
+                Control personal.
+            </p>
+
+            <a class="button" href="#proyecto">
+                EXPLORAR PROYECTO ↗
+            </a>
+        </div>
+
+        <div class="diagram">
+            <svg viewBox="0 0 480 300"
+                 xmlns="http://www.w3.org/2000/svg"
+                 role="img"
+                 aria-label="Diagrama conceptual de almacenamiento multinube">
+
+                <g fill="none" stroke="#698568"
+                   stroke-width="1.5" stroke-dasharray="5 5">
+                    <path d="M75 50 V150 H240"/>
+                    <path d="M240 50 V150"/>
+                    <path d="M405 50 V150 H240"/>
+                    <path d="M75 250 V150 H240"/>
+                    <path d="M240 250 V150"/>
+                    <path d="M405 250 V150 H240"/>
+                </g>
+
+                <g fill="#1d2921" stroke="#60745e">
+                    <rect x="15" y="25" width="120" height="45" rx="3"/>
+                    <rect x="180" y="25" width="120" height="45" rx="3"/>
+                    <rect x="345" y="25" width="120" height="45" rx="3"/>
+                    <rect x="15" y="230" width="120" height="45" rx="3"/>
+                    <rect x="180" y="230" width="120" height="45" rx="3"/>
+                    <rect x="345" y="230" width="120" height="45" rx="3"/>
+                </g>
+
+                <g fill="#d2dfc9" font-size="13"
+                   font-family="monospace" text-anchor="middle">
+                    <text x="75" y="52">pCloud</text>
+                    <text x="240" y="52">Google Drive</text>
+                    <text x="405" y="52">MEGA</text>
+                    <text x="75" y="257">OneDrive</text>
+                    <text x="240" y="257">Dropbox</text>
+                    <text x="405" y="257">Box</text>
+                </g>
+
+                <rect x="150" y="115" width="180"
+                      height="70" rx="4" fill="#b5e48c"/>
+
+                <text x="240" y="145" text-anchor="middle"
+                      font-family="monospace" font-size="19"
+                      font-weight="bold" fill="#18251a">
+                    HOMEDROID
+                </text>
+
+                <text x="240" y="166" text-anchor="middle"
+                      font-family="monospace" font-size="12"
+                      fill="#344c35">
+                    MULTICLOUD NAS
+                </text>
+            </svg>
+
+            <div class="diagram-caption">
+                FIG. 01 — ARQUITECTURA CONCEPTUAL
+            </div>
+        </div>
+    </section>
+
+    <div class="stats">
+        <div class="stat">
+            <strong>06</strong>
+            <small>PROVEEDORES PREVISTOS</small>
+        </div>
+        <div class="stat">
+            <strong>01</strong>
+            <small>ENTORNO CENTRALIZADO</small>
+        </div>
+        <div class="stat">
+            <strong>PRIVADO</strong>
+            <small>USO PERSONAL</small>
+        </div>
+    </div>
+
+    <section class="section" id="proyecto">
+        <div>
+            <div class="eyebrow">02 / El proyecto</div>
+            <h2>Una infraestructura personal.</h2>
+        </div>
+
+        <div>
+            <p>
+                HomeDroid-NAS es un proyecto personal y no
+                comercial diseñado para gestionar diferentes
+                servicios de almacenamiento en la nube
+                desde un entorno privado.
+            </p>
+
+            <p>
+                Basado en HomeDroid, Linux y rclone,
+                permite centralizar la gestión de archivos,
+                copias de seguridad y contenido multimedia
+                de las cuentas autorizadas por su propietario.
+            </p>
+
+            <div class="providers">
+                <div class="provider"><span class="dot"></span>pCloud</div>
+                <div class="provider"><span class="dot"></span>Google Drive</div>
+                <div class="provider"><span class="dot"></span>MEGA</div>
+                <div class="provider"><span class="dot"></span>OneDrive</div>
+                <div class="provider"><span class="dot"></span>Dropbox</div>
+                <div class="provider"><span class="dot"></span>Box</div>
+            </div>
+
+            <p>
+                Los servicios se incorporan progresivamente.
+                Su disponibilidad depende de la configuración
+                y autorización de cada cuenta.
+            </p>
+        </div>
+    </section>
+
+    <section class="section" id="google">
+        <div>
+            <div class="eyebrow">03 / Integración</div>
+            <h2>Google Drive API.</h2>
+        </div>
+
+        <div>
+            <p>
+                HomeDroid-NAS utiliza Google Drive API
+                y OAuth 2.0 para acceder a las cuentas
+                de Google autorizadas expresamente
+                por su propietario.
+            </p>
+
+            <p>
+                Los permisos concedidos permiten consultar,
+                organizar, descargar, subir y gestionar archivos
+                según las necesidades del usuario.
+            </p>
+
+            <div class="notice">
+                Esta página es exclusivamente informativa.
+                No solicita credenciales ni proporciona acceso
+                directo al servidor privado.
+            </div>
+
+            <p>
+                El usuario puede revocar los permisos concedidos
+                desde la configuración de seguridad de su
+                cuenta de Google.
+            </p>
+
+            <a href="https://myaccount.google.com/connections">
+                Gestionar conexiones de Google ↗
+            </a>
+        </div>
+    </section>
+
+    <section class="section" id="privacidad">
+        <div>
+            <div class="eyebrow">04 / Privacidad</div>
+            <h2>Tus datos.<br>Tu control.</h2>
+        </div>
+
+        <div>
+            <p>
+                HomeDroid-NAS está destinado al uso personal.
+                Los datos obtenidos mediante las APIs de Google
+                no se venden ni se utilizan con fines publicitarios.
+            </p>
+
+            <p>
+                Consulta la política de privacidad para conocer
+                la finalidad del acceso, el tratamiento de los
+                datos y cómo retirar las autorizaciones.
+            </p>
+
+            <a class="button" href="privacy.html">
+                POLÍTICA DE PRIVACIDAD ↗
+            </a>
+        </div>
+    </section>
+
+    <section class="section">
+        <div>
+            <div class="eyebrow">05 / Contacto</div>
+            <h2>Proyecto independiente.</h2>
+        </div>
+
+        <div>
+            <p>
+                Para consultas relacionadas con HomeDroid-NAS,
+                puedes contactar con su responsable mediante
+                el repositorio del proyecto en GitHub.
+            </p>
+
+            <a class="button"
+               href="https://github.com/sebi68/homedroid-nas">
+                VER REPOSITORIO ↗
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <span>HOMEDROID / NAS © 2026</span>
+    <span>PERSONAL PROJECT — NON COMMERCIAL</span>
+    <a href="privacy.html">PRIVACIDAD</a>
+</footer>
+
+</body>
+</html>
